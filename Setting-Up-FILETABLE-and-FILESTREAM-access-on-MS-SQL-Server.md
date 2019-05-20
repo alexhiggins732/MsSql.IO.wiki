@@ -7,13 +7,13 @@
 * SQL Server 2012 (11.x) 	C:\Windows\SysWOW64\SQLServerManager11.msc
 2. Click SQL Server services in the left pane. Right click the instance in the right pane and choose "Properties"
 
-[SqlServerInstanceProperties.png]
+[[/images/SqlInstanceProperties.png|Enabling FILESTREAM access on the SQL Server instance]]
 
 3) Click on the FILSTREAM tab and
  - Check Enable FILSTREAM for Transact-SQL access
  - Check Enable FILSTREAM for file I/O access.
  - Check Allow remote clients access to FILESTREAM data.
- - Optional: Change the Windows Share Name. Note: Files will be accessible via UNC at \\[ServerName]\[WindowsShareName]
+ - Optional: Change the Windows Share Name. Note: Files will be accessible via UNC at \\\\[ServerName]\[WindowsShareName]
  
  Click OK to save changes.
  
@@ -36,7 +36,7 @@ If it does now work you can enable using Sql Server Management Studio:
 2. In the Server Properties window, click advanced and locate the FILESTREAM Settings.
 3. Change FILESTREAM Acess Level from disabled to FULL.
 
-[[/images/EnableFileStreamAccessInServerProperties.gif|Setting Non-Transactional FILESTREAM access level for the SQL Server Instance]]
+[[/images/EnableFileStreamAccessInServerProperties.png|Setting Non-Transactional FILESTREAM access level for the SQL Server Instance]]
 
 ## Create A FILESTREAM Enabled Database
 
@@ -91,8 +91,7 @@ The procedure accepts three parameters:
 ```sql
  - @DatabaseName nvarchar(100) -- Specifies the name of the database to create. Also use to consistently format file names and file groups.
  - @RootDirectory nvarchar(250), -- The root directory for the file group. This directory must exist and will be the location the share is created. 
- - @GenerateOnly Bit - The procedure generates a SQL statement similar to the example above. When set to true the sql will be executed. You can set this to false
-	to preview the generated SQL and optionally modify and manually execute it if you wish.
+ - @GenerateOnly Bit - The procedure generates a SQL statement similar to the example above. When set to true the SQL will be executed. You can set this to false 	to preview the generated SQL and optionally modify and manually execute it if you wish.
 ```
 
 ## Enable Database Level Non-Transactional File Access:
@@ -104,7 +103,7 @@ The procedure accepts three parameters:
 
 ## Create A File Table
 
-You can now create FileTables in the database. Each will show up as directory in \\[ServerName]\[WindowsShareName]\[DirectoryName] where you will be able to work with the files as you would from a normal file share.
+You can now create FileTables in the database. Each will show up as directory in \\\\[ServerName]\[WindowsShareName]\[DirectoryName] where you will be able to work with the files as you would from a normal file share.
 
 ```sql
 CREATE TABLE Documents AS FileTable  
@@ -115,7 +114,7 @@ WITH (
 ```
 
 
-Verify you can browse to \\[ServerName]\[WindowsShareName]\[DirectoryName]\[FileTable_Director] and work with files directly in windows explorer.
+Verify you can browse to \\\\[ServerName]\[WindowsShareName]\[DirectoryName]\[FileTable_Director] and work with files directly in windows explorer.
 
 [[/images/CreatingFileTableDocumentsInWindowsExplorer.jpg|Accessing SQL FileTable entries through Windows Explorer]]
 
