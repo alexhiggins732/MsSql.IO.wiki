@@ -1,4 +1,4 @@
-## Enabling FILESTREAM on the Server Server Instance:
+## Enabling FILESTREAM on the Server Instance:
 
 1. Open SQL Server Configuration Manager:
 * SQL Server 2017 	C:\Windows\SysWOW64\SQLServerManager14.msc
@@ -9,15 +9,15 @@
 
 [SqlServerInstanceProperties.png]
 
-3) Click on the FileStream tab and
- - Check Enable FILSTREAM for Transact-SQL- access
+3) Click on the FILSTREAM tab and
+ - Check Enable FILSTREAM for Transact-SQL access
  - Check Enable FILSTREAM for file I/O access.
  - Check Allow remote clients access to FILESTREAM data.
  - Optional: Change the Windows Share Name. Note: Files will be accessible via UNC at \\<ServerName>\<WindowsShareName>
  
  Click OK to save changes.
  
- [InstanceFileStreamPropertiesTab.png]
+ [[/images/InstanceFileStreamPropertiesTab.png|Enabling FILSTREAM Access for a SQL Server Instance]]
  
  
 ## Enable Non-Transactional File Access on the Server Instance.
@@ -32,13 +32,13 @@ RECONFIGURE
 On two different SQL instances (2012 and 2014) this did not work. 
 
 If it does now work you can enable using Sql Server Management Studio:
-1. In Sql Server Management Studio right click the instand and choose properties.
+1. In SQL Server Management Studio right click the instance and choose properties.
 2. In the Server Properties window, click advanced and locate the FILESTREAM Settings.
 3. Change FILESTREAM Acess Level from disabled to FULL.
 
-[EnableFileStreamAcessInServerProperties.gif]
+[[/images/EnableFileStreamAcessInServerProperties.gif|Setting Non-Transactional FILESTREAM access level for the SQL Server Instance]]
 
-## Create A FileStream Enabled Database
+## Create A FILESTREAM Enabled Database
 
 Create a database with a FILESTREAM filegroup. 
 
@@ -97,14 +97,14 @@ The procedure accepts three parameters:
 
 ## Enable Database Level Non-Transactional File Access:
 
-1. In SQL Server Maangement Studio right click on the database just created and choose properties.
-2. Click options and in the file steram section change FILESTREAM Access to "FULL" and supply a directory name.
+1. In SQL Server Management Studio right click on the database just created and choose properties.
+2. Click options and in the FILESTREAM section change FILESTREAM Access to "FULL" and supply a directory name.
 	
-[DatabaseLevelFileStreamProperties.gif]
+[[/images/DatabaseLevelFileStreamProperties.gif|Enabling Database Level Non-Transactional File Access]]
 
 ## Create A File Table
 
-You can now create File Tables in the database. Each will show up as directory in \\<ServerName>\<WindowsShareName>\<DirectoryName> where you will be able to work with the files as you would from a normal file share.
+You can now create FileTables in the database. Each will show up as directory in \\<ServerName>\<WindowsShareName>\<DirectoryName> where you will be able to work with the files as you would from a normal file share.
 
 ```sql
 CREATE TABLE Documents AS FileTable  
@@ -117,7 +117,7 @@ WITH (
 
 Verify you can browse to \\<ServerName>\<WindowsShareName>\<DirectoryName>\<FileTable_Directory> and work with files directly in windows explorer.
 
-[CreatingFileTableDocumentsInWindowsExplorer.jpg]
+[[/images/CreatingFileTableDocumentsInWindowsExplorer.jpg|Accessing SQL FileTable entries through Windows Explorer]]
 
 ## Use the library
 
