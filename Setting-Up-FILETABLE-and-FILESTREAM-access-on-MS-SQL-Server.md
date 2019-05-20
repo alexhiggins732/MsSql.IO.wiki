@@ -13,7 +13,7 @@
  - Check Enable FILSTREAM for Transact-SQL access
  - Check Enable FILSTREAM for file I/O access.
  - Check Allow remote clients access to FILESTREAM data.
- - Optional: Change the Windows Share Name. Note: Files will be accessible via UNC at \\<ServerName>\<WindowsShareName>
+ - Optional: Change the Windows Share Name. Note: Files will be accessible via UNC at \\[ServerName]\[WindowsShareName]
  
  Click OK to save changes.
  
@@ -36,7 +36,7 @@ If it does now work you can enable using Sql Server Management Studio:
 2. In the Server Properties window, click advanced and locate the FILESTREAM Settings.
 3. Change FILESTREAM Acess Level from disabled to FULL.
 
-[[/images/EnableFileStreamAcessInServerProperties.gif|Setting Non-Transactional FILESTREAM access level for the SQL Server Instance]]
+[[/images/EnableFileStreamAccessInServerProperties.gif|Setting Non-Transactional FILESTREAM access level for the SQL Server Instance]]
 
 ## Create A FILESTREAM Enabled Database
 
@@ -104,7 +104,7 @@ The procedure accepts three parameters:
 
 ## Create A File Table
 
-You can now create FileTables in the database. Each will show up as directory in \\<ServerName>\<WindowsShareName>\<DirectoryName> where you will be able to work with the files as you would from a normal file share.
+You can now create FileTables in the database. Each will show up as directory in \\[ServerName]\[WindowsShareName]\[DirectoryName] where you will be able to work with the files as you would from a normal file share.
 
 ```sql
 CREATE TABLE Documents AS FileTable  
@@ -115,7 +115,7 @@ WITH (
 ```
 
 
-Verify you can browse to \\<ServerName>\<WindowsShareName>\<DirectoryName>\<FileTable_Directory> and work with files directly in windows explorer.
+Verify you can browse to \\[ServerName]\[WindowsShareName]\[DirectoryName]\[FileTable_Director] and work with files directly in windows explorer.
 
 [[/images/CreatingFileTableDocumentsInWindowsExplorer.jpg|Accessing SQL FileTable entries through Windows Explorer]]
 
